@@ -61,6 +61,7 @@
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
       user-select: none;
       touch-action: none;
+      cursor: ew-resize;
     }
     .viewer img {
       position: absolute;
@@ -102,10 +103,11 @@
       transform: translateX(-50%);
       pointer-events: none;
       box-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
-      opacity: 0.08;
+      opacity: 0.25;
       transition: opacity 0.2s ease;
     }
-    .viewer:hover .divider {
+    .viewer:hover .divider,
+    .viewer.dragging .divider {
       opacity: 1;
     }
     .handle {
@@ -194,5 +196,38 @@
 
     function updatePosition(clientX) {
       const rect = viewer.getBoundingClientRect();
+      if (rect.width <= 0) return;
       const x = Math.max(0, Math.min(clientX - rect.left, rect.width));
-      const percent = (
+      const percent = (x / rect.width) * 100;
+      viewer.style.setProperty("--pos", `${percent.toFixed(2)}%`);
+
+      badgeBefore.style.opacity = percent < 10 ? "0" : "1";
+      badgeAfter.style.opacity = percent > 90 ? "0" : "1";
+    }
+
+    viewer.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      viewer.classList.add("dragging");
+      viewer.setPointerCapture(e.pointerId);
+      updatePosition(e.clientX);
+    });
+
+    viewer.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      updatePosition(e.clientX);
+    });
+
+    function stopDragging(e) {
+      if (!dragging) return;
+      dragging = false;
+      viewer.classList.remove("dragging");
+      if (e && viewer.hasPointerCapture(e.pointerId)) {
+        viewer.releasePointerCapture(e.pointerId);
+      }
+    }
+
+    viewer.addEventListener("pointerup", stopDragging);
+    viewer.addEventListener("pointercancel", stopDragging);
+  </script>
+</body>
+</html>
