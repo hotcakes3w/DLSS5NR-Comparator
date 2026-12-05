@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Comparateur Natif vs DLSS 5 NR</title>
+  <title>Comparator Native vs DLSS 5 NR</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -112,20 +112,19 @@
     }
     .handle {
       position: absolute;
-      top: 50%;
+      bottom: 20px;
       left: 50%;
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
+      width: 64px;
+      height: 28px;
+      border-radius: 10px;
       background: #ffffff;
       color: #111318;
-      transform: translate(-50%, -50%);
+      transform: translateX(-50%);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 18px;
+      font-size: 16px;
       line-height: 1;
-      padding-bottom: 2px;
       font-weight: 700;
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
     }
@@ -134,23 +133,23 @@
 <body>
   <div class="toolbar">
     <label class="pick-btn">
-      Choisir image Natif
+      Native
       <input type="file" id="inputBefore" accept="image/*" />
     </label>
-    <span class="file-name" id="nameBefore">Aucune image</span>
+    <span class="file-name" id="nameBefore">No image</span>
 
     <label class="pick-btn">
-      Choisir image DLSS 5 NR
+      DLSS 5 NR
       <input type="file" id="inputAfter" accept="image/*" />
     </label>
-    <span class="file-name" id="nameAfter">Aucune image</span>
+    <span class="file-name" id="nameAfter">No image</span>
   </div>
 
   <div class="viewer" id="viewer" style="--pos: 50%;">
     <img id="imgBefore" alt="Rendu natif" />
     <img class="img-after" id="imgAfter" alt="Rendu avec DLSS 5 NR" />
 
-    <span class="badge badge-before">Natif</span>
+    <span class="badge badge-before">Native</span>
     <span class="badge badge-after">DLSS 5 NR</span>
 
     <div class="divider">
