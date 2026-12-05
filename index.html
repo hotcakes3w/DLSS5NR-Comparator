@@ -118,8 +118,12 @@
       background: #ffffff;
       color: #111318;
       transform: translate(-50%, -50%);
-      display: grid;
-      place-items: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      line-height: 1;
+      padding-bottom: 2px;
       font-weight: 700;
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
     }
@@ -191,27 +195,4 @@
     function updatePosition(clientX) {
       const rect = viewer.getBoundingClientRect();
       const x = Math.max(0, Math.min(clientX - rect.left, rect.width));
-      const percent = (x / rect.width) * 100;
-      viewer.style.setProperty("--pos", `${percent}%`);
-
-      badgeBefore.style.opacity = percent <= 2 ? "0" : "1";
-      badgeAfter.style.opacity = percent >= 98 ? "0" : "1";
-    }
-
-    viewer.addEventListener("pointerdown", (e) => {
-      dragging = true;
-      viewer.setPointerCapture(e.pointerId);
-      updatePosition(e.clientX);
-    });
-
-    viewer.addEventListener("pointermove", (e) => {
-      if (!dragging) return;
-      updatePosition(e.clientX);
-    });
-
-    viewer.addEventListener("pointerup", () => {
-      dragging = false;
-    });
-  </script>
-</body>
-</html>
+      const percent = (
