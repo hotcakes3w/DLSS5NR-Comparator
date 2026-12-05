@@ -98,6 +98,11 @@
       transform: translateX(-50%);
       pointer-events: none;
       box-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
+      opacity: 0.08;
+      transition: opacity 0.2s ease;
+    }
+    .viewer:hover .divider {
+      opacity: 1;
     }
     .handle {
       position: absolute;
@@ -206,3 +211,11 @@
   </script>
 </body>
 </html>
+```[cite: 2]
+
+Si tu le veux totalement invisible hors survol (`opacity: 0` au lieu de `0.08`), change simplement `0.08` par `0`.
+
+<ElicitationsGroup message="Tu veux ajuster d'autres détails ?">
+  <Elicitation label="Masquer aussi les badges" query="Peux-tu faire en sorte que les étiquettes Natif et DLSS 5 NR deviennent aussi presque invisibles hors survol ?"/>
+  <Elicitation label="Ajuster l'opacité" query="Comment régler l'opacité ou la vitesse d'apparition du slider quand je passe la souris ?"/>
+</ElicitationsGroup>
